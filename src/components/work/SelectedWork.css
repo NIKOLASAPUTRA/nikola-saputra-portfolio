@@ -1,0 +1,811 @@
+/* ==========================================================================
+   SELECTED WORK SHOWCASE - SEAMLESS LIGHT THEME ARCHITECTURE
+   Consistent with the site's design tokens and editorial serif typography.
+   ========================================================================== */
+
+.section-selected-work-theme {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--text);
+  padding-top: 0;
+  padding-bottom: clamp(3.5rem, 6vw, 6.5rem);
+  overflow: visible;
+  transition: var(--transition-theme);
+}
+
+/* Atmospheric Ambient Light & Subtle Architectural Grid */
+.selected-work-ambient-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at 10% 25%, var(--glow-color) 0%, transparent 50%),
+    radial-gradient(circle at 90% 75%, rgba(174, 190, 255, 0.18) 0%, transparent 55%);
+  z-index: 0;
+}
+
+.selected-work-grid-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(to right, rgba(23, 23, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 50%, black 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 70%, transparent 100%);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+[data-theme='dark'] .selected-work-grid-texture {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.selected-work-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   FULL-WIDTH SECTION HEADER BANNER: NO SIDE BORDERS
+   Maximizes width across the page with seamless top and bottom lines.
+   Typography matches the site's signature serif header font.
+   -------------------------------------------------------------------------- */
+.selected-header-banner {
+  position: relative;
+  width: 100%;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  transition: var(--transition-theme);
+}
+
+.selected-banner-inner {
+  position: relative;
+}
+
+/* Background Wireframe "03" with Pixelated Contour - Exceeds Top Boundary */
+.selected-banner-wireframe-wrap {
+  position: absolute;
+  top: -45px;
+  left: var(--gutter-desktop);
+  height: 145%;
+  width: auto;
+  pointer-events: none;
+  z-index: 1;
+  color: var(--accent-strong);
+  opacity: 0.55;
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+@media (min-width: 1100px) {
+  .selected-banner-wireframe-wrap {
+    top: -65px;
+    height: 155%;
+  }
+}
+
+@media (max-width: 768px) {
+  .selected-banner-wireframe-wrap {
+    left: var(--gutter-mobile);
+    top: -28px;
+    height: 125%;
+    opacity: 0.35;
+  }
+}
+
+.selected-header-banner:hover .selected-banner-wireframe-wrap {
+  opacity: 0.75;
+  transform: scale(1.02);
+}
+
+.selected-wireframe-03 {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+/* Banner Content Foreground */
+.selected-banner-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .selected-banner-content {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.selected-banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.selected-banner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.35rem 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip-pulsing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-strong);
+  box-shadow: 0 0 8px var(--accent-strong);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Title matching the font of other headers: Instrument Serif */
+.selected-banner-title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-serif);
+  font-size: clamp(3.25rem, 8vw, 6.25rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+  transition: var(--transition-theme);
+}
+
+.selected-banner-title .title-row {
+  display: block;
+}
+
+/* Right Side of Banner: Minimalist Action Link */
+.selected-banner-right {
+  display: flex;
+  align-items: center;
+}
+
+.selected-banner-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1.15rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.selected-banner-cta-btn:hover {
+  background: var(--surface);
+  border-color: var(--text);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.cta-btn-icon {
+  opacity: 0.75;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.selected-banner-cta-btn:hover .cta-btn-icon {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   FULL-SCREEN SESSION SCROLLING & STACKING SHOWCASES (3 BENCHMARK PROJECTS)
+   The 300vh track pins a responsive viewport stage where each project card rises
+   smoothly to overlap and replace the previous one, sized consistently with
+   the standard container and gutters of the sections above it.
+   -------------------------------------------------------------------------- */
+.selected-stack-track {
+  position: relative;
+  width: 100%;
+}
+
+.selected-stack-sticky-stage {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+  height: calc(100dvh - 76px);
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  background-color: var(--bg);
+}
+
+.selected-stack-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter-desktop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .selected-stack-container {
+    padding: 0 var(--gutter-mobile);
+  }
+}
+
+.selected-stack-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vh, 2.5rem) var(--gutter-desktop);
+  box-sizing: border-box;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .selected-stack-card {
+    padding: 0.75rem var(--gutter-mobile);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BENCHMARK STACKING DECK CARD (MATCHING REFERENCE IMAGE 1 & 2)
+   Obsidian dark container with 2-column layout (Info on left, Mockup on right).
+   When scrolled, incoming cards cover ~80% of previous card, revealing top rounded
+   rims (~50px) that stack like physical cards (Image 2).
+   -------------------------------------------------------------------------- */
+.benchmark-deck-card {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  height: clamp(430px, 58vh, 510px);
+  background-color: #111214;
+  color: #FFFFFF;
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 -18px 45px -10px rgba(0, 0, 0, 0.6),
+    0 25px 65px -12px rgba(0, 0, 0, 0.65);
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
+  padding: clamp(1.85rem, 3.2vw, 3rem);
+  box-sizing: border-box;
+  align-items: center;
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform, filter;
+  transition: filter 120ms linear;
+}
+
+[data-theme='light'] .benchmark-deck-card {
+  background-color: #131416;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  box-shadow: 
+    0 -18px 45px -10px rgba(0, 0, 0, 0.38),
+    0 25px 65px -12px rgba(0, 0, 0, 0.48);
+}
+
+/* --------------------------------------------------------------------------
+   LEFT COLUMN: INFO PANE
+   -------------------------------------------------------------------------- */
+.benchmark-info-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Top Meta Row: [ 01 / 06 ] [ 2026 ] */
+.benchmark-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: clamp(0.85rem, 1.8vh, 1.35rem);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.benchmark-index-counter {
+  font-feature-settings: 'tnum';
+}
+
+.benchmark-year-tag {
+  font-feature-settings: 'tnum';
+}
+
+/* Main Title */
+.benchmark-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 3.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin: 0 0 clamp(0.75rem, 1.5vh, 1.25rem);
+}
+
+/* Description / Summary */
+.benchmark-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.925rem, 1.1vw, 1.05rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 clamp(1.15rem, 2.2vh, 1.75rem);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tags List */
+.benchmark-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.25rem, 2.5vh, 2rem);
+}
+
+.benchmark-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.95rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+/* Action Button: White Pill "Visit site ↗" */
+.benchmark-action-row {
+  display: flex;
+  align-items: center;
+}
+
+.benchmark-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #FFFFFF;
+  color: #0E0F11 !important;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.925rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.benchmark-cta-btn:hover {
+  background-color: #F4F4F4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
+}
+
+.benchmark-cta-icon {
+  transition: transform var(--transition-fast);
+}
+
+.benchmark-cta-btn:hover .benchmark-cta-icon {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT COLUMN: VISUAL MOCKUP WITH AMBIENT GLOW
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   LOADING STATUS BADGE
+   -------------------------------------------------------------------------- */
+.selected-loading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  animation: fadeIn 200ms ease;
+}
+
+.selected-loading-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success, #22C55E);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.8); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.4; }
+}
+
+.benchmark-visual-pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Warm / Vibrant Ambient Glow behind Mockup Frame */
+.benchmark-glow {
+  position: absolute;
+  inset: -12%;
+  filter: blur(55px);
+  opacity: 0.9;
+  pointer-events: none;
+  border-radius: 36px;
+  z-index: 1;
+}
+
+/* Inner Rounded Mockup Frame */
+.benchmark-mockup-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 390px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 19, 22, 0.85);
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.benchmark-mockup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  transition: transform 400ms ease;
+}
+
+.benchmark-deck-card:hover .benchmark-mockup-img {
+  transform: scale(1.02);
+}
+
+.benchmark-mockup-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+/* Lightbox zoom button (top right of mockup frame) */
+.benchmark-zoom-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.benchmark-zoom-btn:hover {
+  background: #FFFFFF;
+  color: #000000;
+  transform: scale(1.08);
+}
+
+@media (max-width: 900px) {
+  .benchmark-deck-card {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    border-radius: 24px;
+  }
+
+  /* --------------------------------------------------------------------------
+   LOADING STATUS BADGE
+   -------------------------------------------------------------------------- */
+.selected-loading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  animation: fadeIn 200ms ease;
+}
+
+.selected-loading-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success, #22C55E);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.8); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.4; }
+}
+
+.benchmark-visual-pane {
+    order: -1;
+    min-height: 180px;
+    max-height: 220px;
+  }
+
+  .benchmark-mockup-frame {
+    max-height: 220px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .benchmark-title {
+    font-size: 1.65rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .benchmark-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .benchmark-tags-list {
+    margin-bottom: 1.25rem;
+  }
+
+  .benchmark-cta-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SECTION FOOTER CTA
+   -------------------------------------------------------------------------- */
+.selected-footer-cta-box {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding: clamp(2rem, 4vw, 3rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .selected-footer-cta-box {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.footer-cta-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.footer-cta-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.selected-cta-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  background: var(--inverse);
+  color: var(--inverse-text);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.925rem;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.selected-cta-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHTBOX FULL-SCREEN PREVIEW
+   -------------------------------------------------------------------------- */
+.selected-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 200ms ease;
+}
+
+.selected-lightbox-content {
+  position: relative;
+  max-width: 94vw;
+  max-height: 92vh;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.selected-lightbox-img {
+  width: 100%;
+  height: auto;
+  max-height: 90vh;
+  object-fit: contain;
+  display: block;
+}
+
+.selected-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  z-index: 10;
+}
+
+.selected-lightbox-close:hover {
+  background: #FFFFFF;
+  color: #000000;
+  transform: scale(1.08);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE ADJUSTMENTS (MOBILE & LOW-HEIGHT SCREENS)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .selected-stack-card {
+    padding: 0.5rem var(--gutter-mobile);
+  }
+
+  .selected-banner-title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (max-height: 800px) {
+  .benchmark-deck-card {
+    height: clamp(380px, 68vh, 460px);
+    padding: 1.5rem 2rem;
+  }
+  .benchmark-title {
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    margin-bottom: 0.5rem;
+  }
+  .benchmark-desc {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    margin-bottom: 1rem;
+    -webkit-line-clamp: 2;
+  }
+  .benchmark-tags-list {
+    margin-bottom: 1.25rem;
+  }
+  .benchmark-cta-btn {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "nikola-saputra-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "seed:sanity": "node scripts/seedSanity.js"
+  },
+  "dependencies": {
+    "@sanity/client": "^6.28.0",
+    "@sanity/image-url": "^1.1.0",
+    "@supabase/supabase-js": "^2.118.0",
+    "lucide-react": "^1.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "sanity": "^3.68.0",
+    "styled-components": "^6.1.13"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

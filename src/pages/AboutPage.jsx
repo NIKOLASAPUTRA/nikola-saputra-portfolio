@@ -1,0 +1,145 @@
+import React from 'react';
+import { ArrowUpRight, Compass, Code, Sparkles, BookOpen } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { ScrollWordReveal } from '@/components/ui/ScrollWordReveal';
+import { BiographyBento } from '@/components/biography/BiographyBento';
+
+export function AboutPage() {
+  return (
+    <div className="section">
+      <div className="container" style={{ maxWidth: '1200px' }}>
+        {/* Title */}
+        <div style={{ marginBottom: '3.5rem' }}>
+          <span className="section-label">Biography & Credentials</span>
+          <ScrollWordReveal
+            as="h1"
+            className="font-serif"
+            style={{ fontSize: 'var(--text-h1)', marginBottom: '1.5rem' }}
+            text="Building practical digital systems through software and data."
+            italicWords={['technical', 'execution']}
+          />
+          <p style={{ fontSize: '1.2rem', color: 'var(--muted)', lineHeight: 1.7, maxWidth: '800px' }}>
+            I’m Nikola Saputra, a graduate of Informatics and Computer Engineering Education at Universitas Negeri Makassar (GPA 3.89/4.00, Cum Laude). I’m interested in full-stack web development, database integration, data management systems, and building practical software solutions. My experience includes developing and deploying web applications with GitHub and Vercel.
+          </p>
+        </div>
+
+        {/* Executive Bento Biography with Interactive 3D Keyboard */}
+        <div style={{ marginBottom: '4.5rem' }}>
+          <BiographyBento />
+        </div>
+
+        {/* Philosophy Grid */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '2rem',
+            marginBottom: '4.5rem',
+          }}
+        >
+          <div
+            style={{
+              padding: '2rem',
+              background: 'var(--surface)',
+              borderRadius: 'var(--radius-lg)',
+              border: '1px solid var(--line)',
+            }}
+          >
+            <Compass size={24} style={{ color: 'var(--accent-strong)', marginBottom: '1.25rem' }} />
+            <h2 className="font-serif" style={{ fontSize: '1.4rem', marginBottom: '0.75rem' }}>
+              Substance over Decoration
+            </h2>
+            <p style={{ fontSize: '0.95rem', color: 'var(--muted)', lineHeight: 1.65 }}>
+              I focus on practical technology solutions: understanding a workflow, organizing information, and shaping software that helps people complete their work.
+            </p>
+          </div>
+
+          <div
+            style={{
+              padding: '2rem',
+              background: 'var(--surface)',
+              borderRadius: 'var(--radius-lg)',
+              border: '1px solid var(--line)',
+            }}
+          >
+            <Code size={24} style={{ color: 'var(--accent-strong)', marginBottom: '1.25rem' }} />
+            <h2 className="font-serif" style={{ fontSize: '1.4rem', marginBottom: '0.75rem' }}>
+              Engineering Precision
+            </h2>
+            <p style={{ fontSize: '0.95rem', color: 'var(--muted)', lineHeight: 1.65 }}>
+              My project work includes web applications built with React, TypeScript, JavaScript, Vite, and Supabase, alongside deployment workflows using GitHub and Vercel.
+            </p>
+          </div>
+        </div>
+
+        {/* Core Capabilities */}
+        <div style={{ borderTop: '1px solid var(--line)', paddingTop: '3.5rem', marginBottom: '4.5rem' }}>
+          <h2 className="font-serif" style={{ fontSize: 'var(--text-h2)', marginBottom: '2rem' }}>
+            Skills & Capabilities
+          </h2>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '2.5rem',
+            }}
+          >
+            <div>
+              <div style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>
+                Programming & Web Development
+              </div>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', color: 'var(--muted)', fontSize: '0.95rem' }}>
+                <li>React & TypeScript</li>
+                <li>JavaScript, HTML & CSS</li>
+                <li>PHP & Java</li>
+                <li>Flutter</li>
+                <li>Vite</li>
+              </ul>
+            </div>
+
+            <div>
+              <div style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>
+                Database & Development Tools
+              </div>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', color: 'var(--muted)', fontSize: '0.95rem' }}>
+                <li>MySQL & Supabase</li>
+                <li>Git & GitHub</li>
+                <li>Vercel</li>
+                <li>Microsoft Office</li>
+                <li>MATLAB & QGIS</li>
+              </ul>
+            </div>
+
+            <div>
+              <div style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 600, color: 'var(--text)', marginBottom: '1rem' }}>
+                Multimedia & Digital Tools
+              </div>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', color: 'var(--muted)', fontSize: '0.95rem' }}>
+                <li>CorelDRAW</li>
+                <li>Adobe Audition</li>
+                <li>Pengolahan materi visual dan multimedia</li>
+                <li>Integrasi database dan pengelolaan data</li>
+                <li>Pengembangan dan deployment aplikasi web</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div style={{ borderTop: '1px solid var(--line)', paddingTop: '3rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem' }}>
+          <div>
+            <h3 className="font-serif" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>
+              Interested in collaborating?
+            </h3>
+            <p style={{ color: 'var(--muted)' }}>I’m open to opportunities in IT, software development, and digital systems.</p>
+          </div>
+          <Button to="/contact" variant="primary" size="lg">
+            <span>Get in touch</span>
+            <ArrowUpRight size={16} />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

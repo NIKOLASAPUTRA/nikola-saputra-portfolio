@@ -1,0 +1,132 @@
+/* ==========================================================================
+   MINI GALLERY: MINIMALIST 3D COVERFLOW (PURE 16:9 IMAGES, NO CLUTTER)
+   ========================================================================== */
+
+.coverflow-minimal-wrap {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+  user-select: none;
+  overflow: hidden;
+}
+
+.coverflow-minimal-head {
+  text-align: center;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.coverflow-minimal-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-h2);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+}
+
+/* 3D Stage Box (Snug & Tight Height, Zero Dead Space Beneath) */
+.coverflow-stage-box {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  overflow: visible;
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .coverflow-stage-box {
+    height: 250px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .coverflow-stage-box {
+    height: 300px;
+  }
+}
+
+.coverflow-stage-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* Pure 16:9 Image Card (Strictly Pure Image, No Text, No Overlays, No Buttons) */
+.coverflow-card-pure {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72%;
+  max-width: 500px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0e11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+  will-change: transform, opacity;
+}
+
+[data-theme='light'] .coverflow-card-pure {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.coverflow-card-pure.active {
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6),
+              0 0 22px rgba(99, 102, 241, 0.2);
+  cursor: default;
+}
+
+[data-theme='light'] .coverflow-card-pure.active {
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16),
+              0 0 20px rgba(99, 102, 241, 0.15);
+}
+
+.coverflow-card-pure:hover:not(.active) {
+  filter: brightness(0.85) !important;
+}
+
+.coverflow-card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.coverflow-pure-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coverflow-card-pure.active:hover .coverflow-pure-img {
+  transform: scale(1.02);
+}
