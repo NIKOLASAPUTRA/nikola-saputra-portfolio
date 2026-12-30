@@ -1,180 +1,96 @@
-import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { mockProjects } from '@/data/mockData';
 import './SelectedWork.css';
 
-// The carousel's card composition and hover treatment are adapted from the
-// Selected Projects preview-card concept in David Heckhoff's portfolio.
-// Reference: https://david-hckh.com (personal/educational use; attribution retained).
+/**
+ * Selected Projects — React adaptation of the project preview-card system
+ * from David Heckhoff's portfolio. Project content remains Nikola's own.
+ */
 const featuredProjects = [
   {
-    ...mockProjects.find((project) => project.id === 'bps-maros-data-center'),
+    id: 'bps-maros-data-center',
     title: 'BPS Maros Data Center',
-    categoryLabel: 'Statistical Data Platform',
-    summary: 'Pusat data statistik berbasis web untuk pengelolaan tabel, formulir dinamis, impor Excel, dan alur kerja berbasis peran.',
-    prototypeUrl: 'https://bps-maros-data-center.vercel.app/',
+    description: 'Pusat data statistik berbasis web untuk pengelolaan tabel, formulir dinamis, impor Excel, dan alur kerja berbasis peran.',
   },
   {
-    ...mockProjects.find((project) => project.id === 'digital-library'),
+    id: 'digital-library',
     title: 'BPS Perpustakaan Kabupaten Maros',
-    categoryLabel: 'Digital Library',
-    summary: 'Perpustakaan digital untuk menyajikan katalog koleksi dan memudahkan akses informasi serta dokumen publikasi.',
-    prototypeUrl: 'https://bpsperpustakaankabmaros.vercel.app/',
+    description: 'Perpustakaan digital untuk menyajikan katalog koleksi dan memudahkan akses informasi serta dokumen publikasi.',
   },
   {
-    ...mockProjects.find((project) => project.id === 'attendance-application'),
+    id: 'attendance-application',
     title: 'Absensi Karyawan BPS Maros',
-    categoryLabel: 'Attendance System',
-    summary: 'Aplikasi web untuk mendukung pencatatan kehadiran dan pengelolaan aktivitas absensi karyawan.',
-    prototypeUrl: 'https://absensi-karyawan-bps-maros.vercel.app/',
+    description: 'Aplikasi web untuk mendukung pencatatan kehadiran dan pengelolaan aktivitas absensi karyawan.',
   },
   {
-    ...mockProjects.find((project) => project.id === 'nikolaplay'),
-    title: 'Nikola Play',
-    categoryLabel: 'Personal Web Project',
-    summary: 'Proyek personal berupa arcade browser yang menghadirkan kumpulan mini-game dalam satu pengalaman digital.',
-    prototypeUrl: 'https://nikolaplay.vercel.app/',
+    id: 'nikolaplay',
+    title: 'NIKOLAPLAY',
+    description: 'Arcade browser personal yang menghadirkan kumpulan mini-game dalam satu pengalaman digital.',
   },
-].filter(Boolean);
+].map((item) => ({ ...mockProjects.find((project) => project.id === item.id), ...item }))
+  .filter((project) => project.slug && project.coverImage);
 
 export function SelectedWork() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [touchStartX, setTouchStartX] = useState(null);
-  const activeProject = featuredProjects[activeIndex];
-  const projectCount = featuredProjects.length;
-
-  const goTo = (nextIndex) => {
-    setActiveIndex((nextIndex + projectCount) % projectCount);
-  };
-
-  const handleTouchStart = (event) => {
-    setTouchStartX(event.touches?.[0]?.clientX ?? null);
-  };
-
-  const handleTouchEnd = (event) => {
-    if (touchStartX === null) return;
-    const endX = event.changedTouches?.[0]?.clientX;
-    if (typeof endX === 'number') {
-      const delta = endX - touchStartX;
-      if (Math.abs(delta) > 45) goTo(activeIndex + (delta < 0 ? 1 : -1));
-    }
-    setTouchStartX(null);
-  };
-
-  if (!activeProject) return null;
-
   return (
     <section id="selected-work" className="section-selected-work-theme" aria-label="Selected Projects">
-      <div className="selected-work-ambient-mesh" aria-hidden="true" />
-      <div className="selected-work-grid-texture" aria-hidden="true" />
-
       <div className="selected-projects-shell container">
         <header className="selected-projects-heading" data-reveal="fade-up">
           <div className="selected-projects-heading-copy">
             <span className="selected-projects-eyebrow">
               <span className="selected-projects-live-dot" />
-              03 / Selected Projects · 2026
+              SELECTED WORKS · PORTFOLIO NIKOLA SAPUTRA
             </span>
             <h2 className="selected-projects-title font-serif">Selected Projects<span>.</span></h2>
             <p className="selected-projects-intro">
               A selection of digital products and web applications I have built.
             </p>
           </div>
-          <div className="selected-projects-count" aria-live="polite">
-            <span>{String(activeIndex + 1).padStart(2, '0')}</span>
-            <i />
-            <span>{String(projectCount).padStart(2, '0')}</span>
-          </div>
+          <Link className="selected-projects-all-link" to="/work">
+            Explore all projects <ArrowUpRight size={17} />
+          </Link>
         </header>
 
-        <article
-          className="selected-project-slide"
-          key={activeProject.id}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          data-reveal="fade-up"
-        >
-          <div className="selected-project-preview-wrap">
-            <div className="selected-project-preview">
-              <img
-                src={activeProject.coverImage}
-                alt={`Preview ${activeProject.title}`}
-                className="selected-project-preview-image"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="selected-project-preview-shade" />
-              <span className="selected-project-preview-label">LIVE PROJECT</span>
-              <a
-                className="selected-project-preview-open"
-                href={activeProject.prototypeUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${activeProject.title} in a new tab`}
-              >
-                <ArrowUpRight size={22} />
-              </a>
-            </div>
-            <div className="selected-project-preview-caption">
-              <span>PROJECT PREVIEW</span>
-              <span>{String(activeIndex + 1).padStart(2, '0')} — {String(projectCount).padStart(2, '0')}</span>
-            </div>
-          </div>
-
-          <div className="selected-project-details">
-            <div className="selected-project-meta">
-              <span className="selected-project-category">{activeProject.categoryLabel}</span>
-              <span className="selected-project-year">{activeProject.year || '2026'}</span>
-            </div>
-            <h3 className="selected-project-name">{activeProject.title}</h3>
-            <p className="selected-project-description">{activeProject.summary}</p>
-
-            <div className="selected-project-tags" aria-label="Technology and project tags">
-              {(activeProject.tools || activeProject.tags || []).slice(0, 4).map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-
-            <div className="selected-project-actions">
-              <a
-                href={activeProject.prototypeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="selected-project-visit"
-              >
-                <span>Visit Website</span>
-                <ExternalLink size={16} />
-              </a>
-              <div className="selected-project-navigation" aria-label="Project navigation">
-                <button type="button" onClick={() => goTo(activeIndex - 1)} aria-label="Previous project">
-                  <ArrowLeft size={18} />
-                </button>
-                <button type="button" onClick={() => goTo(activeIndex + 1)} aria-label="Next project">
-                  <ArrowRight size={18} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <nav className="selected-project-pagination" aria-label="Choose project">
+        <div className="selected-projects-cards">
           {featuredProjects.map((project, index) => (
-            <button
+            <Link
+              className="selected-preview-card"
+              to={`/work/${project.slug}`}
               key={project.id}
-              type="button"
-              className={index === activeIndex ? 'is-active' : ''}
-              onClick={() => goTo(index)}
-              aria-label={`Show project ${index + 1}: ${project.title}`}
-              aria-current={index === activeIndex ? 'true' : undefined}
+              aria-label={`Lihat proyek ${project.title}`}
+              data-reveal="fade-up"
+              data-reveal-delay={String(index * 90)}
             >
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <i />
-            </button>
+              <div className="selected-preview-card-top">
+                <div className="selected-preview-card-image-wrapper">
+                  <img
+                    src={project.coverImage}
+                    alt={`Preview ${project.title}`}
+                    className="selected-preview-card-image"
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+                <div className="selected-preview-card-overlay" aria-hidden="true">
+                  <span className="selected-preview-card-notch selected-preview-card-notch-left" />
+                  <span className="selected-preview-card-notch selected-preview-card-notch-right" />
+                  <span className="selected-preview-card-arrow"><ArrowUpRight size={23} /></span>
+                </div>
+              </div>
+              <div className="selected-preview-card-content">
+                <div className="selected-preview-card-meta">
+                  <span>{project.categoryLabel || 'Web Application'}</span>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 className="selected-preview-card-title">{project.title}</h3>
+                <p className="selected-preview-card-description">{project.summary || project.description}</p>
+              </div>
+            </Link>
           ))}
-        </nav>
-
+        </div>
         <p className="selected-projects-attribution">
-          Project-card interaction inspired by <a href="https://david-hckh.com" target="_blank" rel="noreferrer">David Heckhoff</a>.
+          Project preview-card interaction inspired by <a href="https://david-hckh.com" target="_blank" rel="noreferrer">David Heckhoff</a>.
         </p>
       </div>
     </section>
