@@ -7,6 +7,7 @@ import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ExperiencePage } from '@/pages/ExperiencePage';
 import { ContactPage } from '@/pages/ContactPage';
+import { CertificatesPage } from '@/pages/CertificatesPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { Suspense, lazy } from 'react';
 
@@ -89,6 +90,10 @@ export const router = createBrowserRouter([
       {
         path: 'contact',
         element: <ContactPage />,
+      },
+      {
+        path: 'certificates',
+        element: <CertificatesPage />,
       },
       {
         path: '*',

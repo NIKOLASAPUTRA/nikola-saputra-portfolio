@@ -4,10 +4,12 @@ import { Menu, X, ArrowUpRight, Download, FileText } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Button } from '@/components/ui/Button';
 import './Header.css';
+import { useLanguage } from '@/i18n/LanguageProvider';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { language, setLanguage, t } = useLanguage();
 
   // Close mobile menu when route changes
   useEffect(() => {
@@ -38,11 +40,11 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   const navItems = [
-    { label: 'Home', to: '/' },
-    { label: 'About', to: '/about' },
-    { label: 'Experience', to: '/experience' },
-    { label: 'Project', to: '/work' },
-    { label: 'Contact', to: '/contact' },
+    { label: t('navHome'), to: '/' },
+    { label: t('navAbout'), to: '/about' },
+    { label: t('navExperience'), to: '/experience' },
+    { label: t('navProject'), to: '/work' },
+    { label: t('navContact'), to: '/contact' },
   ];
 
   return (
@@ -69,6 +71,12 @@ export function Header() {
 
         {/* Actions */}
         <div className="header-actions">
+          <label className="language-switcher" aria-label="Select language">
+            <span aria-hidden="true">文</span>
+            <select value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Website language">
+              <option value="id">ID</option><option value="en">EN</option><option value="ja">日本語</option>
+            </select>
+          </label>
           {/* Download Documents (CV & Porto) */}
           <div className="header-download-group">
             <a
@@ -79,24 +87,24 @@ export function Header() {
               aria-label="Download CV Nikola Saputra"
             >
               <Download size={13} className="header-download-icon" />
-              <span>Download CV</span>
+              <span>{t('downloadCV')}</span>
             </a>
             <a
-              href="/certificates/"
+              href="/certificates"
               
               className="header-download-btn header-download-porto"
               title="View certificates"
               aria-label="View certificates for Nikola Saputra"
             >
               <FileText size={13} className="header-download-icon" />
-              <span>Certificates</span>
+              <span>{t('certificates')}</span>
             </a>
           </div>
 
           <ThemeToggle />
 
           <Button to="/contact" size="sm" variant="primary" className="header-cta-btn">
-            <span>Get in Touch</span>
+            <span>{t('getInTouch')}</span>
             <ArrowUpRight size={14} />
           </Button>
 
@@ -141,7 +149,7 @@ export function Header() {
             ))}
 
             <div className="mobile-nav-downloads">
-              <span className="mobile-nav-section-title">Dokumen Resmi</span>
+              <span className="mobile-nav-section-title">{t("documents")}</span>
               <div className="mobile-nav-downloads-grid">
                 <a
                   href="/resume/Nikola-Saputra-CV.pdf"
@@ -149,22 +157,22 @@ export function Header() {
                   className="mobile-download-btn"
                 >
                   <Download size={15} />
-                  <span>Download CV</span>
+                  <span>{t('downloadCV')}</span>
                 </a>
                 <a
-                  href="/certificates/"
+                  href="/certificates"
                   
                   className="mobile-download-btn"
                 >
                   <FileText size={15} />
-                  <span>Certificates</span>
+                  <span>{t('certificates')}</span>
                 </a>
               </div>
             </div>
 
             <div className="mobile-nav-footer">
               <Button to="/contact" variant="primary" size="md" style={{ width: '100%' }}>
-                <span>Start a Project</span>
+                <span>{t('startProject')}</span>
                 <ArrowUpRight size={16} />
               </Button>
             </div>

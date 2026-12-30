@@ -150,7 +150,8 @@
   max-width: 100%;
   opacity: 0;
   /* Keep the aligned portrait canvas; reveal only a small patch over clothing. */
-  transform: translateX(-50%) translateY(4.22%);
+  transform: translateX(-50%) translateY(4.22%) scaleX(0.97);
+  transform-origin: top center;
   clip-path: polygon(
     50% 33%, 58% 36%, 70% 38%, 84% 42%, 94% 48%, 98% 58%,
     96% 87%, 90% 94%, 10% 94%, 4% 87%, 2% 58%, 6% 48%,

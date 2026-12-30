@@ -302,3 +302,9 @@
   margin-top: 0.5rem;
   padding-top: 0.5rem;
 }
+
+/* Compact three-language selector, aligned with existing header actions */
+.language-switcher{display:inline-flex;align-items:center;gap:.28rem;padding:.34rem .48rem;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);color:var(--text);font-size:.72rem;box-shadow:var(--shadow-subtle)}
+.language-switcher select{border:0;outline:0;background:transparent;color:inherit;font:inherit;font-weight:650;cursor:pointer;max-width:72px}
+.language-switcher option{color:#20242a}
+@media(max-width:420px){.header-actions{gap:.35rem}.language-switcher{padding:.3rem .38rem}.language-switcher>span{display:none}}

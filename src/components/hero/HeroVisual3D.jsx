@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, User, Layers } from 'lucide-react';
 import './HeroVisual3D.css';
+import { useLanguage } from '@/i18n/LanguageProvider';
 
 export function HeroVisual3D() {
+  const { t } = useLanguage();
   const [imageError, setImageError] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [rotationAngle, setRotationAngle] = useState(0);
@@ -174,8 +176,8 @@ export function HeroVisual3D() {
             Toolchain
           </span>
         </div>
-        <div className="floating-card-title">Building practical digital solutions.</div>
-        <div className="floating-card-caption">Web development, databases, and IT systems.</div>
+        <div className="floating-card-title">{t('heroTitle')}</div>
+        <div className="floating-card-caption">{t('heroCaption')}</div>
       </div>
 
       {/* Right Floating Panel */}
@@ -186,8 +188,8 @@ export function HeroVisual3D() {
             Discipline
           </span>
         </div>
-        <div className="floating-card-title">IT & Software Development.</div>
-        <div className="floating-card-caption">Applications, data workflows, and digital services.</div>
+        <div className="floating-card-title">{t('heroRight')}</div>
+        <div className="floating-card-caption">{t('heroRightCaption')}</div>
       </div>
 
       {/* Central Portrait Stage (with interactive Spider-Man costume hover spotlight) */}
@@ -289,14 +291,14 @@ export function HeroVisual3D() {
       <div className="hero-bottom-left-badge">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--success)', display: 'inline-block' }} />
-          <span>Open to select creative roles & projects</span>
+          <span>{t('openRoles')}</span>
         </div>
       </div>
 
       <div className="hero-bottom-right-badge">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-          <span className="font-serif-italic">Less chaos.</span>
-          <span>More clarity.</span>
+          <span className="font-serif-italic">{t("lessChaos")}</span>
+          <span>{t('moreClarity')}</span>
         </div>
       </div>
     </div>

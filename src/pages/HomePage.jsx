@@ -7,8 +7,10 @@ import { MiniGalleryCoverflow } from '@/components/gallery/MiniGalleryCoverflow'
 import { SelectedWork } from '@/components/work/SelectedWork';
 import { SectionDivider } from '@/components/ui/SectionDivider';
 import './HomePage.css';
+import { useLanguage } from '@/i18n/LanguageProvider';
 
 export function HomePage() {
+  const { t } = useLanguage();
   return (
     <div className="home-page">
       {/* SECTION 1: TOP 3D STAGE (First screen upon arrival) */}
@@ -17,7 +19,7 @@ export function HomePage() {
           <div className="stage-top-bar" data-reveal="fade-up">
             <span className="pill-badge">
               <span className="dot" aria-hidden="true"></span>
-              <span>Available for opportunities & select projects</span>
+              <span>{t('available')}</span>
             </span>
           </div>
 
@@ -28,7 +30,7 @@ export function HomePage() {
 
           {/* Scroll Down Cue */}
           <a href="#about-manifesto" className="stage-scroll-cue" aria-label="Scroll to about section">
-            <span>Scroll to explore</span>
+            <span>{t('scroll')}</span>
             <ArrowDown size={15} className="scroll-cue-icon" />
           </a>
         </div>
@@ -41,7 +43,7 @@ export function HomePage() {
       <section id="about-manifesto" className="section-manifesto" aria-label="About & Biography">
         <div className="container">
           <div style={{ marginBottom: '2rem' }} data-reveal="fade-up">
-            <span className="section-label">01 / Profile &amp; Track Record</span>
+            <span className="section-label">01 / {t('heroLabel')}</span>
           </div>
 
           {/* Executive Biography Bento Card with Interactive 3D Keyboard */}
