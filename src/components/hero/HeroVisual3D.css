@@ -142,6 +142,9 @@
 .hero-portrait-spider {
   z-index: 2;
   opacity: 0;
+  /* The Spider-Man source has less transparent space above the hair than
+     the base portrait. Move only this overlay down so both head tops align. */
+  transform: translateY(4.22%);
   transition: opacity 0.22s ease-out;
 }
 
