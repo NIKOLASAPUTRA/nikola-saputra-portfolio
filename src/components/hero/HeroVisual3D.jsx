@@ -81,45 +81,63 @@ export function HeroVisual3D() {
   const currentFolioFont = folioFonts[folioFontIndex];
 
   const portraitStageRef = useRef(null);
-  const basePortraitRef = useRef(null);
   const spiderPortraitRef = useRef(null);
   const [isSpiderHover, setIsSpiderHover] = useState(false);
 
-  const updateSpiderSpot = () => {};
+  // Restrict the reveal interaction to the clothing silhouette. The pointer
+  // only reveals a small circular patch of the alternate suit image.
+  const shirtAreaPolygon = [
+    [50, 33], [58, 36], [70, 38], [84, 42], [94, 48], [98, 58],
+    [96, 87], [90, 94], [10, 94], [4, 87], [2, 58], [6, 48],
+    [16, 42], [30, 38], [42, 36],
+  ];
 
-  const handlePortraitMouseMove = (e) => {
-    updateSpiderSpot(e.clientX, e.clientY);
-  };
-
-  const handlePortraitMouseEnter = (e) => {
-    setIsSpiderHover(true);
-    updateSpiderSpot(e.clientX, e.clientY);
-  };
-
-  const handlePortraitMouseLeave = () => {
-    setIsSpiderHover(false);
-    if (basePortraitRef.current) {
-      basePortraitRef.current.style.maskImage = '';
-      basePortraitRef.current.style.webkitMaskImage = '';
+  const isInsideShirtArea = (x, y) => {
+    let inside = false;
+    for (let i = 0, j = shirtAreaPolygon.length - 1; i < shirtAreaPolygon.length; j = i++) {
+      const [xi, yi] = shirtAreaPolygon[i];
+      const [xj, yj] = shirtAreaPolygon[j];
+      const intersects = ((yi > y) !== (yj > y)) &&
+        (x < ((xj - xi) * (y - yi)) / ((yj - yi) || 0.00001) + xi);
+      if (intersects) inside = !inside;
     }
+    return inside;
   };
+
+  const updateSpiderSpot = (clientX, clientY) => {
+    const image = spiderPortraitRef.current;
+    if (!image) return;
+
+    const rect = image.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = ((clientX - rect.left) / rect.width) * 100;
+    const y = ((clientY - rect.top) / rect.height) * 100;
+    if (x < 0 || x > 100 || y < 0 || y > 100 || !isInsideShirtArea(x, y)) {
+      setIsSpiderHover(false);
+      return;
+    }
+
+    const revealRadius = Math.min(64, Math.max(34, rect.width * 0.115));
+    image.style.setProperty('--reveal-x', `${x}%`);
+    image.style.setProperty('--reveal-y', `${y}%`);
+    image.style.setProperty('--reveal-radius', `${revealRadius}px`);
+    setIsSpiderHover(true);
+  };
+
+  const handlePortraitMouseMove = (e) => updateSpiderSpot(e.clientX, e.clientY);
+  const handlePortraitMouseEnter = (e) => updateSpiderSpot(e.clientX, e.clientY);
+  const handlePortraitMouseLeave = () => setIsSpiderHover(false);
 
   const handlePortraitTouchMove = (e) => {
-    if (e.touches && e.touches[0]) {
-      updateSpiderSpot(e.touches[0].clientX, e.touches[0].clientY);
-    }
+    if (e.touches && e.touches[0]) updateSpiderSpot(e.touches[0].clientX, e.touches[0].clientY);
   };
 
   const handlePortraitTouchStart = (e) => {
-    setIsSpiderHover(true);
-    if (e.touches && e.touches[0]) {
-      updateSpiderSpot(e.touches[0].clientX, e.touches[0].clientY);
-    }
+    if (e.touches && e.touches[0]) updateSpiderSpot(e.touches[0].clientX, e.touches[0].clientY);
   };
 
-  const handlePortraitTouchEnd = () => {
-    setIsSpiderHover(false);
-  };
+  const handlePortraitTouchEnd = () => setIsSpiderHover(false);
 
   return (
     <div
@@ -184,11 +202,10 @@ export function HeroVisual3D() {
             onTouchStart={handlePortraitTouchStart}
             onTouchMove={handlePortraitTouchMove}
             onTouchEnd={handlePortraitTouchEnd}
-            title="Hover cursor to reveal Spider-Man costume"
+            title="Move the pointer over the suit to reveal a small Spider-Man costume detail"
           >
             {/* Base Graduation Suit Portrait */}
             <img
-              ref={basePortraitRef}
               src="/images/nikola-portrait.png"
               alt="Nikola Saputra"
               className="hero-portrait-img hero-portrait-base"

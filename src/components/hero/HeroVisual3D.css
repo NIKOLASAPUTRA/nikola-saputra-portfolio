@@ -141,11 +141,29 @@
 
 .hero-portrait-spider {
   z-index: 2;
+  top: 0;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
   opacity: 0;
-  /* The Spider-Man source has less transparent space above the hair than
-     the base portrait. Move only this overlay down so both head tops align. */
-  transform: translateY(4.22%);
-  transition: opacity 0.22s ease-out;
+  /* Keep the aligned portrait canvas; reveal only a small patch over clothing. */
+  transform: translateX(-50%) translateY(4.22%);
+  clip-path: polygon(
+    50% 33%, 58% 36%, 70% 38%, 84% 42%, 94% 48%, 98% 58%,
+    96% 87%, 90% 94%, 10% 94%, 4% 87%, 2% 58%, 6% 48%,
+    16% 42%, 30% 38%, 42% 36%
+  );
+  -webkit-clip-path: polygon(
+    50% 33%, 58% 36%, 70% 38%, 84% 42%, 94% 48%, 98% 58%,
+    96% 87%, 90% 94%, 10% 94%, 4% 87%, 2% 58%, 6% 48%,
+    16% 42%, 30% 38%, 42% 36%
+  );
+  -webkit-mask-image: radial-gradient(circle var(--reveal-radius, 54px) at var(--reveal-x, 50%) var(--reveal-y, 50%), #000 0%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(circle var(--reveal-radius, 54px) at var(--reveal-x, 50%) var(--reveal-y, 50%), #000 0%, #000 62%, transparent 100%);
+  transition: opacity 0.16s ease-out;
 }
 
 .hero-portrait-stage.is-revealing .hero-portrait-spider {

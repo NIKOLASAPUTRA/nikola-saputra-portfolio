@@ -28,3 +28,6 @@ npm run preview
 ## Catatan integrasi
 
 Konten lokal tersedia melalui `src/data/mockData.js`. Sanity bersifat opsional dan hanya aktif jika variabel lingkungan proyek diisi. Jangan menaruh token tulis Sanity di source code atau variabel `VITE_*` yang dikirim ke browser.
+## Attribution
+
+The Selected Projects card interaction and visual reference are inspired by David Heckhoff's portfolio (https://david-hckh.com). The implementation has been adapted for this React project and uses Nikola Saputra's own project content and assets. Original source attribution is retained in the component.
